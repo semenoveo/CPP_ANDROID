@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "assembleDebug",
+      "type": "shell",
+      "command": "./scripts/build-debug.sh",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "installDebug",
+      "type": "shell",
+      "command": "./scripts/install-debug.sh",
+      "dependsOn": [],
+      "problemMatcher": []
+    }
+  ]
+}
