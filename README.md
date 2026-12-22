@@ -1,5 +1,34 @@
 # CPP_ANDROID
 
+## GNSS Explorer (MVP v0.1)
+
+Инженерный монитор встроенного GNSS-приёмника. Kotlin работает с `LocationManager` и `GnssStatus`, вычислительное ядро — переносимый C++ (`GnssEngine`, агрегация спутников, история C/N₀, проекция Sky Plot). Координаты на экране — системное решение Android, не собственный решатель.
+
+Сборка debug APK: `./scripts/build-debug.sh`  
+Host-тесты ядра: `./scripts/run-gnss-core-tests.sh`  
+APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+`applicationId` остаётся `com.cppandroid.app`, как у стартера. Если на телефоне уже стоит стартовый APK, запуск иконки или Attach Debugger откроет старый экран `Hello from C++`. Смена ветки сама телефон не обновляет. Не ставьте старый `app-debug.apk` из каталога сборки без пересборки.
+
+Windows PowerShell, из корня репозитория на ветке `cursor/gnss-explorer-mvp-8069`:
+
+```powershell
+git checkout cursor/gnss-explorer-mvp-8069
+git pull origin cursor/gnss-explorer-mvp-8069
+.\gradlew.bat :app:assembleDebug --no-daemon
+powershell -ExecutionPolicy Bypass -File scripts\install-debug.ps1
+```
+
+Скрипт пересобирает APK, проверяет маркер GNSS Explorer, удаляет `com.cppandroid.app` и ставит новый пакет. На экране должны быть **GNSS Explorer**, строка **Сборка 0.1.1 (2)** и кнопка **Начать**.
+
+Проверка на телефоне: включить геолокацию, выдать точное местоположение, выйти под открытое небо, нажать «Начать», дождаться кадра/Fix, проверить вкладки Обзор / Небо / Спутники / Сигналы, нажать «Остановить». Наличие Fix зависит от устройства и условий. Эмуляторные координаты не доказывают приём спутников.
+
+JNI: `com.cppandroid.app.gnss.NativeGnssBridge`, библиотека `cppandroid`. Кадр `GnssStatus` передаётся одним батчем параллельных массивов.
+
+Ниже сохранены заметки учебного стартера.
+
+---
+
 Учебный Android-проект: Kotlin `MainActivity` загружает native-библиотеку `cppandroid` и показывает строку из C++.
 
 Пакет: `com.cppandroid.app`  
