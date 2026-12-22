@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Android Dual/Native (local device)",
+      "type": "android",
+      "request": "launch",
+      "appSrcRoot": "${workspaceFolder}/app/src/main",
+      "apkFile": "${workspaceFolder}/app/build/outputs/apk/debug/app-debug.apk",
+      "adbPort": 5037,
+      "preLaunchTask": "assembleDebug"
+    }
+  ]
+}
