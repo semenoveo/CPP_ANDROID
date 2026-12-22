@@ -16,21 +16,38 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-Установка на телефон или локальный эмулятор:
+## Установка debug APK
+
+Windows:
+
+```bat
+scripts\install-debug.bat
+```
+
+или:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-debug.ps1
+```
+
+Linux/macOS:
 
 ```bash
 ./scripts/install-debug.sh
 ```
 
+Либо в Android Studio: Gradle → app → Tasks → install → `installDebug`.
+
 ## Отладка C++
 
 Живая отладка — в Android Studio на компьютере с телефоном или эмулятором.
 
-1. Открыть корень репозитория и дождаться Gradle Sync.
-2. Выбрать конфигурацию **Debug app Dual** или **Debug app Native**. Модуль должен быть `CPP_ANDROID.app`, не `CPP_ANDROID.app.main`.
-3. **Build → Select Build Variant**: `debug`.
-4. Удалить приложение `CPP Android` с телефона, если оно уже стояло.
-5. Поставить breakpoint в `app/src/main/cpp/native-lib.cpp`.
-6. Нажать Debug.
+Общая конфигурация **Debug app Dual** в этом проекте может не найти APK у модуля `CPP_ANDROID.app`, даже если `:app:assembleDebug` завершился успешно. Надёжный путь:
 
-Подробности: точки входа, JNI и символы описаны в комментариях исходников и в конфигурациях `.run/`.
+1. Удалить приложение `CPP Android` с телефона, если оно уже стояло.
+2. Поставить debug APK: конфигурация **Install debug**, Gradle `installDebug` или скрипт выше.
+3. Запустить приложение на телефоне.
+4. **Run → Attach Debugger to Android Process**, процесс `com.cppandroid.app`, тип **Dual** или **Native**.
+5. Breakpoint в `app/src/main/cpp/native-lib.cpp`.
+
+Если нужна обычная Android App конфигурация: **Run → Edit Configurations → + → Android App**, модуль `CPP_ANDROID.app`, Debugger Dual. Не используйте старые shared-конфиги Dual/Native, если Studio пишет `APK path is not specified`.

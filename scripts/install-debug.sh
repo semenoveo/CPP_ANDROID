@@ -13,4 +13,4 @@ fi
 
 adb devices
 adb install -r "$ROOT/app/build/outputs/apk/debug/app-debug.apk"
-echo "Установлен debug APK. Дальше: Android Studio → Debug с типом Dual или Native."
+echo "Установлен debug APK. Дальше: Android Studio → Attach Debugger to Android Process → com.cppandroid.app → Dual или Native."
