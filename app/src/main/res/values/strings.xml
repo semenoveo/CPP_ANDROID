@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">GNSS Explorer</string>
+    <string name="build_label">Сборка 0.1.1 (2)</string>
     <string name="action_start">Начать</string>
     <string name="action_stop">Остановить</string>
     <string name="action_settings">Настройки</string>

@@ -15,6 +15,14 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/build_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/build_label"
+        android:textColor="@color/muted"
+        android:textSize="12sp" />
+
+    <TextView
         android:id="@+id/status_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
